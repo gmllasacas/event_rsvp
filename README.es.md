@@ -17,6 +17,8 @@ Aplicación web full-stack desarrollada para entregar invitaciones corporativas 
 
 Combina una experiencia visual en 3D en el frontend con una API REST ligera en PHP sin dependencias externas y base de datos SQLite configurada en modo WAL.
 
+![Vista previa del sobre interactivo 3D](public/event_project.png)
+
 ---
 
 ## Aspectos Destacados
@@ -30,12 +32,21 @@ Combina una experiencia visual en 3D en el frontend con una API REST ligera en P
 
 ---
 
-## Stack Tecnológico
+## Arquitectura y Stack Tecnológico
 
-* **Frontend:** React 19, TypeScript 5.7, Vite 6, Tailwind CSS 3.4, Lucide React, Canvas Confetti
-* **Backend:** PHP 8.1+ (arquitectura REST nativa, sin dependencias externas)
-* **Base de Datos:** SQLite 3 (PDO + modo WAL + seed automático desde CSV)
-* **Servidor:** Apache (`mod_rewrite`, `mod_headers`) — compatible con Laragon, XAMPP, Docker, VPS o cPanel
+```mermaid
+flowchart LR
+    Client["SPA React 19 + TypeScript"] -->|"HTTP / JSON"| Server["Apache / Proxy Vite"]
+    Server -->|"API REST"| API["PHP 8 (Auth HMAC, Rate Limit)"]
+    API -->|"PDO + WAL"| DB[("SQLite 3")]
+```
+
+| Capa | Tecnologías | Detalles |
+|---|---|---|
+| **Frontend** | React 19, TypeScript 5.7, Vite 6, Tailwind CSS 3.4 | Lucide React, Canvas Confetti, i18n nativo |
+| **Backend** | PHP 8.1+ | Arquitectura REST nativa, sin dependencias |
+| **Base de Datos** | SQLite 3 | Sentencias preparadas PDO, modo WAL, seed CSV |
+| **Servidor** | Apache (`mod_rewrite`, `mod_headers`) | Laragon, XAMPP, Docker, VPS o cPanel |
 
 ---
 

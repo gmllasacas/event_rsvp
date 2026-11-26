@@ -17,6 +17,8 @@ Full-stack web application built to deliver interactive corporate holiday invita
 
 Designed to pair a tactile 3D frontend experience with a lightweight, zero-dependency PHP REST API backed by SQLite in WAL mode.
 
+![Interactive 3D Envelope Preview](public/event_project.png)
+
 ---
 
 ## Key Highlights
@@ -30,12 +32,21 @@ Designed to pair a tactile 3D frontend experience with a lightweight, zero-depen
 
 ---
 
-## Tech Stack
+## Architecture & Tech Stack
 
-* **Frontend:** React 19, TypeScript 5.7, Vite 6, Tailwind CSS 3.4, Lucide React, Canvas Confetti
-* **Backend:** PHP 8.1+ (native REST architecture, zero Composer dependencies)
-* **Database:** SQLite 3 (PDO + WAL mode + automatic CSV seeding)
-* **Server:** Apache (`mod_rewrite`, `mod_headers`) — compatible with Laragon, XAMPP, Docker, VPS, or cPanel
+```mermaid
+flowchart LR
+    Client["React 19 + TypeScript SPA"] -->|"HTTP / JSON"| Server["Apache / Vite Proxy"]
+    Server -->|"REST API"| API["PHP 8 (HMAC Auth, Rate Limit)"]
+    API -->|"PDO + WAL"| DB[("SQLite 3")]
+```
+
+| Layer | Technologies | Notes |
+|---|---|---|
+| **Frontend** | React 19, TypeScript 5.7, Vite 6, Tailwind CSS 3.4 | Lucide React, Canvas Confetti, native i18n |
+| **Backend** | PHP 8.1+ | Native REST architecture, zero dependencies |
+| **Database** | SQLite 3 | PDO prepared statements, WAL mode, CSV seed |
+| **Server** | Apache (`mod_rewrite`, `mod_headers`) | Laragon, XAMPP, Docker, VPS, or cPanel |
 
 ---
 
