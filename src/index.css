@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .perspective-1500 {
+    perspective: 1500px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+/* Continuous floating levitation */
+@keyframes envelopeFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+.animate-envelope-float {
+  animation: envelopeFloat 6s ease-in-out infinite;
+}
+
+/* Luxury envelope shadow tuned for the light #FEF8ED background */
+.envelope-shadow {
+  filter: drop-shadow(0 25px 35px rgba(174, 55, 56, 0.22)) drop-shadow(0 15px 25px rgba(0, 0, 0, 0.12));
+}
+
+.red-glow {
+  box-shadow: 0 0 20px rgba(174, 55, 56, 0.35), inset 0 0 15px rgba(174, 55, 56, 0.1);
+}
+
+/* Touch & scrollbars */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5EBD7;
+}
+::-webkit-scrollbar-thumb {
+  background: #AE3738;
+  border-radius: 3px;
+}

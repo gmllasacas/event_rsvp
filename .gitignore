@@ -1,0 +1,103 @@
+# ==============================================================================
+# Dependencies
+# ==============================================================================
+node_modules/
+.pnp
+.pnp.js
+
+# ==============================================================================
+# Production Build & Distribution Packages
+# ==============================================================================
+dist/
+dist-ssr/
+deploy_package/
+deploy_*.zip
+company/
+*.zip
+*.tar.gz
+*.tgz
+
+# ==============================================================================
+# Local Environment Variables & Secrets
+# ==============================================================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+api/.env
+api/.env.local
+api/.env.development.local
+api/.env.production.local
+api/.env.*.local
+
+# Explicitly track environment templates
+!.env.example
+!api/.env.example
+
+# ==============================================================================
+# Databases & SQLite Storage
+# ==============================================================================
+api/data/*.sqlite
+api/data/*.sqlite-journal
+api/data/*.sqlite-wal
+api/data/*.sqlite-shm
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Ensure database directory and access control rules are preserved
+!api/data/.htaccess
+!api/data/.gitkeep
+
+# ==============================================================================
+# Logs, Diagnostics & Caches
+# ==============================================================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+logs/
+.vite/
+.cache/
+.eslintcache
+
+# ==============================================================================
+# Editor & IDE Directories
+# ==============================================================================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.sublime-project
+*.sublime-workspace
+
+# ==============================================================================
+# Operating System Files
+# ==============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Thumbs.db:encryptable
+desktop.ini
+
+# ==============================================================================
+# Temporary & Backup Files
+# ==============================================================================
+*.tmp
+*.temp
+*.bak
+*~
